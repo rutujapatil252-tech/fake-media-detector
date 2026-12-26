@@ -116,7 +116,23 @@ flowchart TD
 - **Node.js**: v18.0.0 or higher
 - **Git**
 
-### 2. Quick Start Scripts
+### 2. Clone the Repository
+```bash
+git clone https://github.com/rutujapatil252-tech/fake-media-detector.git
+cd fake-media-detector
+```
+
+### 3. Environment Configuration (Optional)
+Default settings work out of the box for local development. To customize ports, model selection, CORS origins, or the API base URL, copy the example environment files:
+```bash
+# Backend
+cp backend/.env.example backend/.env
+
+# Frontend
+cp frontend/.env.example frontend/.env
+```
+
+### 4. Quick Start Scripts
 - **Windows**:
   - Run `start_backend.bat` in one terminal window.
   - Run `start_frontend.bat` in a second terminal window.
@@ -126,7 +142,7 @@ flowchart TD
 
 ---
 
-### 3. Manual Step-by-Step Setup
+### 5. Manual Step-by-Step Setup
 
 #### Backend Setup
 ```bash
@@ -176,6 +192,13 @@ cd backend
 pytest -v
 # Run with coverage report:
 pytest --cov=app --cov-report=term-missing tests/
+```
+
+### Seed Reference Perceptual Hash Database
+To populate the local SQLite hash registry (`backend/data/hashes.db`) with reference images for duplicate/recycling detection:
+```bash
+cd backend
+python scripts/seed_references.py ../samples
 ```
 
 ### Live End-to-End Smoke Test
@@ -255,18 +278,28 @@ python scripts/evaluate_detector.py --real-dir data/eval/real --ai-dir data/eval
 
 ## Screenshots
 
-*(Placeholders for UI showcase images)*
-
-| Drag-and-Drop Analysis Workspace | Explainable Verdict Card & Suspicion Index |
+| Drag-and-Drop Analysis Workspace | Image Loaded for Analysis |
 | :---: | :---: |
-| *[Screenshot: UploadBox & Navbar]* | *[Screenshot: VerdictCard & Confidence]* |
+| ![Drag-and-Drop Analysis Workspace](docs/screenshots/upload-workspace.png) | ![Image Loaded for Analysis](docs/screenshots/testing%20img.png) |
 
-| Multi-Vector Evidence Matrix Table | Side-by-Side ELA Heatmap Comparison |
+| Explainable Verdict Card & Suspicion Index | Multi-Vector Evidence Matrix Table |
 | :---: | :---: |
-| *[Screenshot: EvidenceTable]* | *[Screenshot: Original vs Heatmap]* |
+| ![Explainable Verdict Card & Suspicion Index](docs/screenshots/verdict_card.png) | ![Multi-Vector Evidence Matrix Table](docs/screenshots/evidence_table.png) |
+
+| AI Synthesis Detection Breakdown | Side-by-Side ELA Heatmap Comparison |
+| :---: | :---: |
+| ![AI Synthesis Detection Breakdown](docs/screenshots/ai_synthesis.png) | ![Side-by-Side ELA Heatmap Comparison](docs/screenshots/ELA.png) |
+
+---
+
+## Credits & Attribution
+
+- **AI Vision Model**: [`Organika/sdxl-detector`](https://huggingface.co/Organika/sdxl-detector) on Hugging Face
+- **Provenance Standard**: [Coalition for Content Provenance and Authenticity (C2PA)](https://c2pa.org/)
+- **Author**: Rutuja Patil ([GitHub](https://github.com/rutujapatil252-tech))
 
 ---
 
 ## License
 
-This project is released under the **MIT License**.
+This project is released under the **MIT License** — see the [LICENSE](LICENSE) file for details.
